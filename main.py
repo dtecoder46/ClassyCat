@@ -1,6 +1,10 @@
 import time # for benchmarking
 
-
+"""
+Purpose: to get contents of a text file
+Parameters: none
+Returns: input_text
+"""
 
 def text_input():
 
@@ -15,7 +19,11 @@ def text_input():
     return input_text
 
 
-
+"""
+Purpose: to turn input text into words
+Parameters: input_text
+Returns: no_newlines_wlist
+"""
 def split_text(input_text):
 
     # Text to individual words
@@ -51,6 +59,32 @@ def split_text(input_text):
             no_newlines_wlist.append(word)
 
     return no_newlines_wlist
+
+"""
+Purpose: to remove unnecessary characters and irrelevant filler words
+Parameters: word
+Returns: word
+"""
+
+def filter(word):
+     
+
+"""
+Purpose: to remove unnecessary characters and irrelevant filler words
+Parameters: words
+Returns: clean_words
+"""
+
+def filter_fillers(words):
+
+    clean_words = []
+
+    for word in words:
+
+        clean_word = filter(word)
+
+        clean_words.append(clean_word)        
+
 
 # function calls + benchmarking
 
