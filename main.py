@@ -96,10 +96,10 @@ def filter(word):
     ]
     
     for string in strings_to_replace:
-        if word != string:
+        
+        if word == string:
+            word = word.replace(string, "")
             break
-
-        word = word.replace(string, "")
 
     for char in chars_to_replace:
         word = word.replace(char, "")
