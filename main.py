@@ -63,11 +63,48 @@ def split_text(input_text):
 """
 Purpose: to remove unnecessary characters and irrelevant filler words
 Parameters: word
-Returns: word
+Returns: clean_word
 """
 
 def filter(word):
-     
+
+    strings_to_replace = [
+            "a", 
+            "an", 
+            "or", 
+            "and", 
+            "not", 
+            "as", 
+            "it", 
+            "the", 
+            "is", 
+            "that", 
+            "there", 
+            "at", 
+            "has"
+    ]
+
+    chars_to_replace = [
+            ".",
+            ",",
+            "?",
+            "!",
+            "\"",
+            "-",
+            "\'s",
+            "\'"
+    ]
+    
+    for string in strings_to_replace:
+        if word != string:
+            break
+
+        word = word.replace(string, "")
+
+    for char in chars_to_replace:
+        word = word.replace(char, "")
+
+    return word
 
 """
 Purpose: to remove unnecessary characters and irrelevant filler words
@@ -83,7 +120,9 @@ def filter_fillers(words):
 
         clean_word = filter(word)
 
-        clean_words.append(clean_word)        
+        clean_words.append(clean_word)
+
+    print(clean_words)
 
 
 # function calls + benchmarking
@@ -93,6 +132,8 @@ start = time.time()
 intext = text_input()
 
 word_list = split_text(intext)
+
+clean_words = filter_fillers(word_list)
 
 end = time.time()
 
