@@ -96,10 +96,9 @@ def filter(word):
     ]
     
     for string in strings_to_replace:
-        
+        print(f"{word.lower()}, {string}\n-------\n") 
         if word == string:
             word = word.replace(string, "")
-            break
 
     for char in chars_to_replace:
         word = word.replace(char, "")
@@ -118,7 +117,7 @@ def filter_fillers(words):
 
     for word in words:
 
-        clean_word = filter(word)
+        clean_word = filter(word.lower())
 
         clean_words.append(clean_word)
 
