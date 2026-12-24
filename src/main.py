@@ -10,7 +10,7 @@ def text_input():
 
     # Getting text input
 
-    text_file = open("input.txt", "r")
+    text_file = open("../test/test1/test1_input.txt", "r")
 
     input_text = text_file.read()
 
@@ -52,8 +52,8 @@ def split_text(input_text):
         elif word.find("\n") != -1:
             split_wordn = word.split("\n")
 
-            no_newlines_wlist.append(split_wordnn[0])
-            no_newlines_wlist.append(split_wordnn[1])
+            no_newlines_wlist.append(split_wordn[0])
+            no_newlines_wlist.append(split_wordn[1])
     
         else:
             no_newlines_wlist.append(word)
@@ -96,7 +96,6 @@ def filter(word):
     ]
     
     for string in strings_to_replace:
-        print(f"{word.lower()}, {string}\n-------\n") 
         if word == string:
             word = word.replace(string, "")
 
@@ -122,6 +121,19 @@ def filter_fillers(words):
         clean_words.append(clean_word)
 
     print(clean_words)
+
+    # test 1
+
+    outfile = open("../test/output.txt", "a")
+    
+    outstr = ""
+
+    for word in clean_words:
+        outstr += word + " "
+
+    outfile.write(outstr)
+
+    outfile.close()
 
 
 # function calls + benchmarking
