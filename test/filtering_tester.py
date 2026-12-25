@@ -11,7 +11,7 @@ class testClass(unittest.TestCase):
         expf = open("test1/test1_expected.txt", "r")
         outputf = open("output.txt", "r")
 
-        exp_txt = expf.read()
+        exp_txt = expf.read().rstrip()
         output_txt = outputf.read()
 
         expf.close()
