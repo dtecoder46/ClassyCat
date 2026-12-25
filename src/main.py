@@ -97,7 +97,7 @@ def filter(word):
     
     for string in strings_to_replace:
         if word == string:
-            word = word.replace(string, "")
+            word = word.replace(string, "") 
 
     for char in chars_to_replace:
         word = word.replace(char, "")
@@ -118,14 +118,15 @@ def filter_fillers(words):
 
         clean_word = filter(word.lower())
 
-        clean_words.append(clean_word)
+        if clean_word != "":
+            clean_words.append(clean_word)
 
     print(clean_words)
 
     # test 1
 
     outfile = open("../test/output.txt", "a")
-    
+
     outstr = ""
 
     for word in clean_words:
