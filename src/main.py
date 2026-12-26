@@ -10,7 +10,9 @@ def text_input():
 
     # Getting text input
 
-    text_file = open("../test/test1/test1_input.txt", "r")
+    # text_file = open("../test/test1/test1_input.txt", "r") # test 1
+
+    text_file = open("../test/test2/test2_input.txt", "r")
 
     input_text = text_file.read()
 
@@ -118,12 +120,14 @@ def filter_fillers(words):
 
         clean_word = filter(word.lower())
 
-        if clean_word != "":
+        if clean_word == "":
+            continue
+        else:
             clean_words.append(clean_word)
 
     print(clean_words)
 
-    # test 1
+    # testing
 
     outfile = open("../test/output.txt", "a")
 
@@ -131,6 +135,10 @@ def filter_fillers(words):
 
     for word in clean_words:
         outstr += word + " "
+    
+    print(outstr)
+
+    outstr = outstr.rstrip()
 
     outfile.write(outstr)
 
