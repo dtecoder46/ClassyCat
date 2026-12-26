@@ -12,7 +12,9 @@ def text_input():
 
     # text_file = open("../test/test1/test1_input.txt", "r") # test 1
 
-    text_file = open("../test/test2/test2_input.txt", "r")
+    # text_file = open("../test/test2/test2_input.txt", "r") # test 2
+
+    text_file = open("../test/test3/test3_input.txt", "r") # test 3
 
     input_text = text_file.read()
 
@@ -97,12 +99,12 @@ def filter(word):
             "\'"
     ]
     
+    for char in chars_to_replace:
+        word = word.replace(char, "")
+
     for string in strings_to_replace:
         if word == string:
             word = word.replace(string, "") 
-
-    for char in chars_to_replace:
-        word = word.replace(char, "")
 
     return word
 
