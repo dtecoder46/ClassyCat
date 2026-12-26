@@ -1,14 +1,13 @@
 import unittest
 
 class testClass(unittest.TestCase):
-    def test_function(self):
-        self.assertEqual(2 + 2, 4)
-        print('Addition test passed')
-
     
     def test_filter(self):
         
-        expf = open("test1/test1_expected.txt", "r")
+        """
+        Test file path format: testX/testX_expected.txt
+        """
+        expf = open("test3/test3_expected.txt", "r")
         outputf = open("output.txt", "r")
 
         exp_txt = expf.read().rstrip()
