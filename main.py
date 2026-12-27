@@ -10,7 +10,7 @@ start = time.time()
 
 intext = fileIn.text_input("input.txt")
 
-word_list = splitLib.split_textfile(intext)
+word_list = splitLib.split_text(intext, " ", "text")
 
 clean_words = filterLib.filter_fillers(word_list)
 
