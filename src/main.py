@@ -1,34 +1,12 @@
 import time # for benchmarking
-
-"""
-Purpose: to get contents of a text file
-Parameters: none
-Returns: input_text
-"""
-
-def text_input():
-
-    # Getting text input
-
-    # text_file = open("../test/test1/test1_input.txt", "r") # test 1
-
-    # text_file = open("../test/test2/test2_input.txt", "r") # test 2
-
-    text_file = open("../test/test3/test3_input.txt", "r") # test 3
-
-    input_text = text_file.read()
-
-    text_file.close()
-
-    return input_text
-
+import fileIn # for file input
 
 """
 Purpose: to turn input text into words
 Parameters: input_text
 Returns: no_newlines_wlist
 """
-def split_text(input_text):
+def split_textfile(input_text):
 
     # Text to individual words
 
@@ -151,9 +129,9 @@ def filter_fillers(words):
 
 start = time.time()
 
-intext = text_input()
+intext = fileIn.text_input()
 
-word_list = split_text(intext)
+word_list = split_textfile(intext)
 
 clean_words = filter_fillers(word_list)
 
