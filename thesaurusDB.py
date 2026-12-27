@@ -6,9 +6,9 @@ Return: none
 
 import fileIn
 import sqlite3
-import splitLib
+import split
 
-def db():
+def load_db():
 
     # CSV file input
 
@@ -24,7 +24,7 @@ def db():
     
     # Split CSV string by newlines
 
-    CSV_rows = splitLib.split_text(dataset, "csv", "\n")
+    CSV_rows = split.split_text(dataset, "csv", "\n")
     
     # CSV row loop
     
@@ -52,7 +52,7 @@ def db():
 
         ### Splitting on commas is necessary for extracting individual values from each CSV row
 
-        row_values = splitLib.split_text(row, "csv", ",")
+        row_values = split.split_text(row, "csv", ",")
    
         ### insert the values of each row into the table
 

@@ -1,7 +1,7 @@
 import time
 import fileIn
-import splitLib
-import filterLib
+import split
+import filter
 import thesaurusDB
 
 # function calls + benchmarking
@@ -10,11 +10,11 @@ start = time.time()
 
 intext = fileIn.text_input("input.txt")
 
-word_list = splitLib.split_text(intext, " ", "text")
+word_list = split.split_text(intext, " ", "text")
 
-clean_words = filterLib.filter_fillers(word_list)
+clean_words = filter.filter_main(word_list)
 
-result = thesaurusDB.db()
+result = thesaurusDB.load_db()
 
 print(result)
 
