@@ -1,8 +1,9 @@
 import time
 import fileIn
-import splitLib
-import filterLib
-import CSVtoDB
+import split
+import filter
+import thesaurusDB
+import dictionary
 
 # function calls + benchmarking
 
@@ -10,11 +11,11 @@ start = time.time()
 
 intext = fileIn.text_input("input.txt")
 
-word_list = splitLib.split_textfile(intext)
+word_list = split.split_text(intext, "text", " ")
 
-clean_words = filterLib.filter_fillers(word_list)
+clean_words = filter.filter_main(word_list)
 
-print(CSVtoDB.convert())
+synonym_dict = dictionary.add_words(clean_words)
 
 end = time.time()
 
