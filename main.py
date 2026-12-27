@@ -14,7 +14,9 @@ word_list = splitLib.split_text(intext, " ", "text")
 
 clean_words = filterLib.filter_fillers(word_list)
 
-print(thesaurusDB.db())
+result = thesaurusDB.db()
+
+print(result)
 
 end = time.time()
 
