@@ -2,16 +2,19 @@ import time
 import fileIn
 import splitLib
 import filterLib
+import CSVtoDB
 
 # function calls + benchmarking
 
 start = time.time()
 
-intext = fileIn.text_input()
+intext = fileIn.text_input("input.txt")
 
 word_list = splitLib.split_textfile(intext)
 
 clean_words = filterLib.filter_fillers(word_list)
+
+print(CSVtoDB.convert())
 
 end = time.time()
 
