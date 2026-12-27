@@ -2,7 +2,7 @@ import time
 import fileIn
 import splitLib
 import filterLib
-import CSVtoDB
+import thesaurusDB
 
 # function calls + benchmarking
 
@@ -14,7 +14,7 @@ word_list = splitLib.split_text(intext, " ", "text")
 
 clean_words = filterLib.filter_fillers(word_list)
 
-print(CSVtoDB.convert())
+print(thesaurusDB.db())
 
 end = time.time()
 
