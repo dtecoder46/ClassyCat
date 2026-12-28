@@ -59,10 +59,16 @@ async def add_words(word_list):
             synonym = synonym_tuple[0]
             
             synonym.replace(".", "")
+
+            char_index = synonym.find("|")
+            
+            if char_index != -1:
+                synonym = synonym[0:char_index]
+
             print(synonym)
 
             #break # only get the first item of the iterable
     
     end = time.time()
 
-    print(end - start)
+    #print(end - start) # for benchmarking
