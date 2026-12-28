@@ -58,6 +58,7 @@ async def add_words(word_list):
             synonym_tuple = item[0]
             synonym = synonym_tuple[0]
             
+            synonym.replace(".", "")
             print(synonym)
 
             #break # only get the first item of the iterable

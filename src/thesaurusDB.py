@@ -59,13 +59,13 @@ def load_db(search_word, index):
         ### Splitting on commas is necessary for extracting individual values from each CSV row
 
         row_values = split.split_text(row, "csv", ",")
-   
+        
         ### insert the values of each row into the table
 
-        # we only need one synonym, so split and take the first one
+        # split the synonym entry by semicolons and vertical bars to extract the data
         
         synonyms = row_values[2].split(";")
-
+        
         sql_str = f"INSERT INTO thesaurus VALUES (\"{row_values[0]}\", \"{row_values[1]}\", \"{synonyms[0]}\")"
 
         cursor.execute(sql_str)
