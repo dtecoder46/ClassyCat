@@ -1,5 +1,10 @@
 import thesaurusDB
 import time
+import asyncio
+
+async def db_runner(word, index):
+    result = thesaurusDB.load_db(word, index)
+    return result
 
 """
 Purpose: A function that creates a dictionary to classify words
@@ -7,67 +12,28 @@ Parameters: word_list
 Return: none
 """
 
-def add_words(word_list):
+async def add_words(word_list):
     
-    synonym = ()
-    
+    synonym = ""
+
     # Search for every input word
     
     start = time.time()
-   
-    """
 
-    # Before using enumerate
-
-    index = 1
-
-    for word in word_list: # how to iterate through a list with a time complexity lower than O(n)?
+    for index in range(20):
         
-        result = thesaurusDB.load_db(word, index)
-        #synonym += result[0] + "\n"
-        
-        if result == []:
-            continue
+        # Search for every input word
+        result = await asyncio.gather(db_runner(word_list[index], index))
 
-        print(result[0])
-        print("===========")
+        for item in result:
+            
+            if item == []:
+                break
 
-        if index == 10:
-            break
-        
-        index += 1
-    
-    """
-    
-    #"""
-    # After using enumerate
-
-    for index, word in enumerate(word_list):
-        
-        result = thesaurusDB.load_db(word, index)
-
-        if result == []:
-            continue
-        
-        synonym_tuple = result[0]
-        
-        synonym_str = synonym_tiple[0]
-
-        if index >= 10:
-            break
+            synonym = item
+            print(synonym)
+            break # only get the first item of the iterable
 
     end = time.time()
 
     print(end - start)
-    
-    #"""
-    
-    """
-
-    # Search for one word
-
-    synonym = thesaurusDB.load_db("openai", index)
-    print(synonym)
-    
-    """
-
