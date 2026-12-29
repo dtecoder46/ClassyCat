@@ -41,8 +41,8 @@ def load_db(search_word, index):
     
     # add special words not included in the dataset
     
-    if index == 1:
-        cursor.execute('INSERT INTO thesaurus VALUES (\"openai\", \"noun\", \"ai\")')
+    if index == 0:
+        cursor.execute('INSERT INTO thesaurus VALUES (\"openai\", \"noun\", \"artificial intelligence\")')
         conn.commit()
 
     for row in CSV_rows:
