@@ -15,6 +15,10 @@ Return: none
 async def add_words(word_list):
     
     synonym = ""
+    
+    synonym_dict = {
+    
+    }
 
     start = time.time()
 
@@ -56,8 +60,10 @@ async def add_words(word_list):
                 break
 
             synonym_tuple = item[0]
-            synonym = synonym_tuple[0]
             
+            synonym = synonym_tuple[0]
+            search_word = synonym_tuple[1]
+
             synonym.replace(".", "")
 
             char_index = synonym.find("|")
@@ -65,10 +71,12 @@ async def add_words(word_list):
             if char_index != -1:
                 synonym = synonym[0:char_index]
 
-            print(synonym)
+            print(f"{search_word}: {synonym}")
 
-            #break # only get the first item of the iterable
-    
+            synonym_dict[search_word] = synonym
+
+    print(synonym_dict)
+            
     end = time.time()
 
     #print(end - start) # for benchmarking

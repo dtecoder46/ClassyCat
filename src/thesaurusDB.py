@@ -74,7 +74,7 @@ def load_db(search_word, index):
 
     # Table results
     
-    cursor.execute(f"SELECT synonym FROM thesaurus WHERE word = '{search_word}'") # doesn't work for some reason, must use if statement
+    cursor.execute(f"SELECT synonym, word FROM thesaurus WHERE word = '{search_word}'") # doesn't work for some reason, must use if statement
     result = cursor.fetchall()
     
     return result
