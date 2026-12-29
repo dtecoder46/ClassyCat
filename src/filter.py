@@ -63,7 +63,7 @@ def filter_main(words):
 
     # testing
 
-    outfile = open("../test/output.txt", "a")
+    outfile = open("../test/output.txt", "w")
 
     outstr = ""
 

@@ -4,6 +4,7 @@ import split
 import filter
 import thesaurusDB
 import dictionary
+import asyncio
 
 # function calls + benchmarking
 
@@ -15,8 +16,10 @@ word_list = split.split_text(intext, "text", " ")
 
 clean_words = filter.filter_main(word_list)
 
-synonym_dict = dictionary.add_words(clean_words)
+synonym_dict = asyncio.run(dictionary.add_words(clean_words))
+
+print(synonym_dict)
 
 end = time.time()
 
-print(f"Program took {end - start} seconds to run")
+#print(f"Program took {end - start} seconds to run")

@@ -41,8 +41,8 @@ def load_db(search_word, index):
     
     # add special words not included in the dataset
     
-    if index == 1:
-        cursor.execute('INSERT INTO thesaurus VALUES (\"openai\", \"noun\", \"ai\")')
+    if index == 0:
+        cursor.execute('INSERT INTO thesaurus VALUES (\"openai\", \"noun\", \"artificial intelligence\")')
         conn.commit()
 
     for row in CSV_rows:
@@ -59,13 +59,13 @@ def load_db(search_word, index):
         ### Splitting on commas is necessary for extracting individual values from each CSV row
 
         row_values = split.split_text(row, "csv", ",")
-   
+        
         ### insert the values of each row into the table
 
-        # we only need one synonym, so split and take the first one
+        # split the synonym entry by semicolons and vertical bars to extract the data
         
         synonyms = row_values[2].split(";")
-
+        
         sql_str = f"INSERT INTO thesaurus VALUES (\"{row_values[0]}\", \"{row_values[1]}\", \"{synonyms[0]}\")"
 
         cursor.execute(sql_str)
@@ -74,20 +74,7 @@ def load_db(search_word, index):
 
     # Table results
     
-    cursor.execute(f"SELECT synonym FROM thesaurus WHERE word = '{search_word}'") # doesn't work for some reason, must use if statement
+    cursor.execute(f"SELECT synonym, word FROM thesaurus WHERE word = '{search_word}'") # doesn't work for some reason, must use if statement
     result = cursor.fetchall()
-
-    """
-    cursor.execute("SELECT word, synonym FROM thesaurus")
-
-    sql_output = cursor.fetchall()
-
-    for tuple in sql_output:
-        if (sql_output[0] == search_word):
-            return sql_output[1]
-
-    return "Not found"
-
-    """
-
+    
     return result
