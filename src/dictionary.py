@@ -14,6 +14,8 @@ Return: none
 
 async def add_words(word_list):
     
+    print("Please wait 1 minute for your text categories...")
+
     synonym = ""
     
     synonym_dict = {
