@@ -5,10 +5,15 @@ import filter
 import thesaurusDB
 import dictionary
 import asyncio
+import ProgramIntro
 
 # function calls + benchmarking
 
 start = time.time()
+
+ProgramIntro.title()
+
+ProgramIntro.purpose()
 
 intext = fileIn.text_input("input.txt")
 
@@ -22,4 +27,4 @@ print(synonym_dict)
 
 end = time.time()
 
-#print(f"Program took {end - start} seconds to run")
+# print(f"Program took {end - start} seconds to run")
