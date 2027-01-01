@@ -6,6 +6,7 @@ import thesaurusDB
 import dictionary
 import asyncio
 import ProgramIntro
+import dictFormat
 
 # function calls + benchmarking
 
@@ -23,7 +24,7 @@ clean_words = filter.filter_main(word_list)
 
 synonym_dict = asyncio.run(dictionary.add_words(clean_words))
 
-print(synonym_dict)
+dictFormat.to_table(synonym_dict)
 
 end = time.time()
 
